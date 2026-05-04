@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tulsi – Pure Herbal Wellness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="#" onclick="showPage('home')">Tulsi<span>.</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#" onclick="showPage('home')">Home</a>
+      <a href="#" onclick="showPage('shop')">Shop</a>
+      <a href="#" onclick="showPage('about')">About</a>
+      <a href="#" onclick="showPage('login')">Login</a>
+    </div>
+    <div class="nav-actions">
+      <button class="dark-toggle" id="darkToggle" title="Toggle dark mode">🌙</button>
+      <button class="cart-btn" onclick="showPage('cart')">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ════════════ HOME PAGE ════════════ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🌿 100% Natural & Organic</div>
+      <h1>Wellness rooted in<br><em>ancient herbal wisdom</em></h1>
+      <p>Discover the healing power of nature's finest herbs, carefully sourced and crafted for modern wellbeing.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('shop')">Shop Now</button>
+        <button class="btn-outline" onclick="showPage('about')">Our Story</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="section">
+    <div class="section-label">Why Herbs</div>
+    <h2 class="section-title">Nature's pharmacy,<br>your daily ritual</h2>
+    <p class="section-sub">Herbs have been humanity's trusted healers for thousands of years. We bring the best of Ayurveda to your doorstep.</p>
+    <div class="benefits-grid">
+      <div class="benefit-card"><div class="benefit-icon">🌱</div><h3>Pure & Natural</h3><p>Zero chemicals, zero additives. Just pure herbs as nature intended.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">🧘</div><h3>Holistic Wellness</h3><p>Herbs that heal body, mind, and spirit for complete wellbeing.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">🔬</div><h3>Scientifically Backed</h3><p>Modern research validates ancient Ayurvedic traditions.</p></div>
+      <div class="benefit-card"><div class="benefit-icon">🌍</div><h3>Sustainably Sourced</h3><p>Ethical farming practices that respect the earth and farmers.</p></div>
+    </div>
+  </div>
+
+  <div style="background:var(--beige);">
+    <div class="section">
+      <div class="section-label">Featured Herbs</div>
+      <h2 class="section-title">Start your herbal journey</h2>
+      <p class="section-sub">Our most loved herbs, trusted by thousands of customers across India.</p>
+      <div class="featured-grid" id="featuredGrid"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo footer-logo" href="#">Tulsi<span style="color:var(--green-light);font-style:italic">.</span></a>
+          <p>Bringing the healing wisdom of Ayurveda to modern lives. Pure herbs, pure health.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="#" onclick="showPage('home')">Home</a>
+          <a href="#" onclick="showPage('shop')">Shop</a>
+          <a href="#" onclick="showPage('about')">About</a>
+          <a href="#" onclick="showPage('login')">Login</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="#">📍 Agra, Uttar Pradesh</a>
+          <a href="#">📞 +91 98765 43210</a>
+          <a href="#">✉️ hello@tulsiherbs.in</a>
+        </div>
+        <div class="footer-col">
+          <h4>Follow Us</h4>
+          <div class="social-links" style="margin-top:4px">
+            <a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a><a href="#">▶️</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Tulsi Herbs. All rights reserved.</p>
+        <p>Made with 💚 in India</p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ════════════ SHOP PAGE ════════════ -->
+<div class="page" id="page-shop">
+  <div class="shop-header">
+    <div class="section-label">Our Collection</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--text-dark);margin-bottom:8px;">Explore Herbal Products</h1>
+    <p style="color:var(--text-light);">Hand-picked herbs for your health and wellness needs</p>
+  </div>
+  <div class="shop-controls">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search herbs..." oninput="filterProducts()">
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-cat="all" onclick="setFilter(this,'all')">All</button>
+      <button class="filter-tab" data-cat="medicinal" onclick="setFilter(this,'medicinal')">Medicinal</button>
+      <button class="filter-tab" data-cat="organic" onclick="setFilter(this,'organic')">Organic</button>
+      <button class="filter-tab" data-cat="ayurvedic" onclick="setFilter(this,'ayurvedic')">Ayurvedic</button>
+    </div>
+  </div>
+  <div class="shop-grid" id="shopGrid"></div>
+</div>
+
+<!-- ════════════ CART PAGE ════════════ -->
+<div class="page" id="page-cart">
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="breadcrumb"><span onclick="showPage('home')">Home</span> › Cart</div>
+      <h1>Your Cart</h1>
+      <p id="cartSubtitle">Review your selected items</p>
+    </div>
+  </div>
+  <div id="cartContent" style="max-width:1200px;margin:auto;padding:24px;"></div>
+</div>
+
+<!-- ════════════ CHECKOUT PAGE ════════════ -->
+<div class="page" id="page-checkout">
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="breadcrumb"><span onclick="showPage('cart')">Cart</span> › Checkout</div>
+      <h1>Checkout</h1>
+      <p>Complete your order</p>
+    </div>
+  </div>
+  <div class="checkout-layout">
+    <div class="form-card">
+      <h2>Delivery Details</h2>
+      <div class="form-group"><label>Full Name</label><input type="text" id="chkName" placeholder="Ravi Kumar"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Phone Number</label><input type="tel" id="chkPhone" placeholder="+91 98765 43210"></div>
+        <div class="form-group"><label>Email</label><input type="email" id="chkEmail" placeholder="ravi@email.com"></div>
+      </div>
+      <div class="form-group"><label>Address</label><textarea id="chkAddress" rows="3" placeholder="House No, Street, Colony..."></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>City</label><input type="text" id="chkCity" placeholder="Agra"></div>
+        <div class="form-group"><label>PIN Code</label><input type="text" id="chkPin" placeholder="282001"></div>
+      </div>
+      <button class="place-order-btn" onclick="placeOrder()">✓ Place Order</button>
+    </div>
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <div id="checkoutSummary"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ LOGIN PAGE ════════════ -->
+<div class="page" id="page-login">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">Tulsi<span>.</span></div>
+      <p class="auth-sub">Your herbal wellness journey starts here</p>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" onclick="switchAuth('login')">Login</button>
+        <button class="auth-tab" id="signupTab" onclick="switchAuth('signup')">Sign Up</button>
+      </div>
+      <div id="authForm"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ ABOUT PAGE ════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="section-label">Our Story</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--text-dark);margin-bottom:16px;">Born from a love of<br><em style="color:var(--green-mid)">nature's wisdom</em></h1>
+    <p style="color:var(--text-light);max-width:560px;margin:auto;line-height:1.7;">Tulsi was founded with a simple belief — that nature has the answer to most of our health challenges. We're here to make Ayurvedic herbs accessible to every household in India.</p>
+  </div>
+  <div class="section">
+    <div class="about-grid">
+      <div class="about-card"><div class="icon">🌿</div><h3>Our Mission</h3><p>To bring the healing wisdom of Ayurveda into modern homes through pure, authentic, and sustainably sourced herbal products.</p></div>
+      <div class="about-card"><div class="icon">🔭</div><h3>Our Vision</h3><p>A world where natural wellness is the first choice — where every family has access to nature's remedies without compromise.</p></div>
+      <div class="about-card"><div class="icon">🤝</div><h3>Our Values</h3><p>Purity, transparency, and sustainability. We believe in honest ingredients, fair trade, and environmentally responsible practices.</p></div>
+      <div class="about-card"><div class="icon">🌾</div><h3>Farm to Home</h3><p>We partner directly with organic farmers across India to ensure the freshest, most potent herbs reach your home.</p></div>
+      <div class="about-card"><div class="icon">🧪</div><h3>Quality Tested</h3><p>Every batch is tested for purity and potency. We guarantee what's on the label is exactly what's in the bottle.</p></div>
+      <div class="about-card"><div class="icon">💚</div><h3>Community First</h3><p>10% of our profits go to supporting tribal farmers and preserving rare medicinal herb knowledge in India.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="productModal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-body">
+      <div class="modal-tag" id="modalTag"></div>
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-desc" id="modalDesc"></div>
+      <div class="modal-footer">
+        <div class="product-price" id="modalPrice"></div>
+        <button class="add-btn" id="modalAddBtn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
